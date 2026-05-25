@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="description" content="Fasthands - Buy & sell secondhand goods safely.">
+
+  <!-- PWA META -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#F5A623">
+
+  <!-- iOS SUPPORT -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Fasthands">
+
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="icons/Icon-192.png">
+  <title>Fasthands</title>
+
+  <!-- MANIFEST -->
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    #pwa-banner {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: #0A0A0A;
+      padding: 10px 16px;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    #pwa-banner img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    #pwa-banner-text { flex: 1; }
+
+    #pwa-banner-text strong {
+      display: block;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    #pwa-banner-text span {
+      color: rgba(255,255,255,0.45);
+      font-size: 11px;
+    }
+
+    #pwa-install-btn {
+      background: #F5A623;
+      color: #0A0A0A;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
+    }
+
+    #pwa-install-btn:active { opacity: 0.85; }
+
+    #pwa-close-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.35);
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    #pwa-close-btn:hover { color: rgba(255,255,255,0.7); }
+
+    #ios-banner {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      left: 16px;
+      right: 16px;
+      z-index: 9999;
+      background: #0A0A0A;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    #ios-banner-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    #ios-banner img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    #ios-banner-text strong {
+      display: block;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    #ios-banner-text span {
+      color: rgba(255,255,255,0.45);
+      font-size: 11px;
+    }
+
+    #ios-banner-instruction {
+      color: rgba(255,255,255,0.55);
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 10px;
+    }
+
+    #ios-banner-instruction b { color: #F5A623; }
+
+    #ios-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.35);
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ── PWA Install Banner (Android / Desktop Chrome) ── -->
+<div id="pwa-banner">
+  <img src="icons/Icon-192.png" alt="Fasthands">
+  <div id="pwa-banner-text">
+    <strong>Fasthands</strong>
+    <span>Install the app — it's faster!</span>
+  </div>
+  <button id="pwa-install-btn">Install</button>
+  <button id="pwa-close-btn" aria-label="Close">×</button>
+</div>
+
+<!-- ── iOS Install Banner ── -->
+<div id="ios-banner">
+  <button id="ios-close-btn" aria-label="Close">×</button>
+  <div id="ios-banner-row">
+    <img src="icons/Icon-192.png" alt="Fasthands">
+    <div id="ios-banner-text">
+      <strong>Fasthands</strong>
+      <span>Add to your Home Screen</span>
+    </div>
+  </div>
+  <div id="ios-banner-instruction">
+    Tap <b>Share</b> then <b>"Add to Home Screen"</b> to install
+  </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDzYOVxwZl8YU7nPbPrXEj1EYXNj8vNG3U",
+    authDomain: "fasthands-25f4c.firebaseapp.com",
+    projectId: "fasthands-25f4c",
+    storageBucket: "fasthands-25f4c.firebasestorage.app",
+    messagingSenderId: "382721526757",
+    appId: "1:382721526757:web:ac0926a7af58c001abfd0c",
+    measurementId: "G-CBZQQGMHYP"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+</script>
+
+<script>
+  // ── STEP 1: Register service worker FIRST ──
+  // This is required for beforeinstallprompt to fire on Android
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('flutter_service_worker.js', {
+        scope: '/',
+      }).then((reg) => {
+        console.log('SW registered:', reg.scope);
+      }).catch((err) => {
+        console.warn('SW registration failed:', err);
+      });
+    });
+  }
+
+  // ── STEP 2: Capture install prompt ──
+  let deferredPrompt = null;
+  const banner     = document.getElementById('pwa-banner');
+  const installBtn = document.getElementById('pwa-install-btn');
+  const closeBtn   = document.getElementById('pwa-close-btn');
+
+  // beforeinstallprompt fires ONLY when:
+  // ✅ Site is served over HTTPS
+  // ✅ Has a valid manifest.json with icons
+  // ✅ Service worker is registered
+  // ✅ App is NOT already installed
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    console.log('beforeinstallprompt fired');
+    if (!sessionStorage.getItem('pwa-banner-dismissed')) {
+      banner.style.display = 'flex';
+    }
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    console.log('Install outcome:', outcome);
+    deferredPrompt = null;
+    banner.style.display = 'none';
+  });
+
+  closeBtn.addEventListener('click', () => {
+    banner.style.display = 'none';
+    sessionStorage.setItem('pwa-banner-dismissed', '1');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    console.log('PWA installed successfully');
+    banner.style.display = 'none';
+  });
+
+  // ── STEP 3: iOS fallback ──
+  const isIos        = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.navigator.standalone === true;
+  const iosBanner    = document.getElementById('ios-banner');
+  const iosCloseBtn  = document.getElementById('ios-close-btn');
+
+  if (isIos && !isStandalone && !sessionStorage.getItem('ios-banner-dismissed')) {
+    setTimeout(() => { iosBanner.style.display = 'block'; }, 2000);
+  }
+
+  iosCloseBtn.addEventListener('click', () => {
+    iosBanner.style.display = 'none';
+    sessionStorage.setItem('ios-banner-dismissed', '1');
+  });
+</script>
+
+<script src="flutter_bootstrap.js" async></script>
+
+</body>
+</html>

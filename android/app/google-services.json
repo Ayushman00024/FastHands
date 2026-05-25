@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "382721526757",
+    "project_id": "fasthands-25f4c",
+    "storage_bucket": "fasthands-25f4c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:382721526757:android:d38fa3bf0e401f30abfd0c",
+        "android_client_info": {
+          "package_name": "com.example.fasthands"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAuq4FxsLvre-hn__nHG9nrMOGYxFKLt34"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
